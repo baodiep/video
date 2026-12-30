@@ -3582,5 +3582,176 @@
    "học tốt",
    "tương lai tốt"
   ]
+ },
+ "vang_ly": {
+  "ten": "Hai ly vang đỏ và trắng",
+  "tu_khoa": [
+   "vang pháp",
+   "ly vang",
+   "vang đỏ",
+   "vang trắng"
+  ]
+ },
+ "vang_terroir": {
+  "ten": "Gốc nho và các tầng đất",
+  "tu_khoa": [
+   "terroir",
+   "khí hậu",
+   "thổ nhưỡng",
+   "đất đai"
+  ]
+ },
+ "vang_ban_do": {
+  "ten": "Bản đồ nước Pháp",
+  "tu_khoa": [
+   "nước pháp",
+   "bản đồ pháp",
+   "vùng vang"
+  ]
+ },
+ "vang_bordeaux": {
+  "ten": "Lâu đài Bordeaux",
+  "tu_khoa": [
+   "bordeaux",
+   "phối trộn",
+   "château"
+  ]
+ },
+ "vang_gironde": {
+  "ten": "Hai bờ Gironde",
+  "tu_khoa": [
+   "gironde",
+   "cabernet sauvignon",
+   "merlot",
+   "tả ngạn",
+   "hữu ngạn"
+  ]
+ },
+ "vang_sauternes": {
+  "ten": "Nho vàng Sauternes",
+  "tu_khoa": [
+   "sauternes",
+   "nấm quý",
+   "vang ngọt"
+  ]
+ },
+ "vang_bourgogne": {
+  "ten": "Hai giống nho Bourgogne",
+  "tu_khoa": [
+   "bourgogne",
+   "pinot noir",
+   "chardonnay"
+  ]
+ },
+ "vang_climat": {
+  "ten": "Tường đá giữa các thửa nho",
+  "tu_khoa": [
+   "climat",
+   "thửa nho",
+   "thửa đất"
+  ]
+ },
+ "vang_champagne": {
+  "ten": "Ly vang sủi Champagne",
+  "tu_khoa": [
+   "champagne",
+   "vang sủi",
+   "bọt mịn"
+  ]
+ },
+ "vang_xoay_chai": {
+  "ten": "Giá xoay chai",
+  "tu_khoa": [
+   "xoay chai",
+   "cổ chai",
+   "dồn cặn",
+   "meunier"
+  ]
+ },
+ "vang_alsace": {
+  "ten": "Nhà khung gỗ Alsace",
+  "tu_khoa": [
+   "alsace",
+   "riesling",
+   "gewurztraminer"
+  ]
+ },
+ "vang_loire": {
+  "ten": "Lâu đài ven sông Loire",
+  "tu_khoa": [
+   "loire",
+   "sancerre",
+   "vouvray",
+   "muscadet",
+   "chenin blanc",
+   "sauvignon blanc"
+  ]
+ },
+ "vang_rhone_bac": {
+  "ten": "Vườn nho dốc Bắc Rhône",
+  "tu_khoa": [
+   "bắc rhône",
+   "syrah",
+   "sườn dốc"
+  ]
+ },
+ "vang_rhone_nam": {
+  "ten": "Nho trên đá cuội Nam Rhône",
+  "tu_khoa": [
+   "nam rhône",
+   "grenache",
+   "mourvèdre",
+   "châteauneuf-du-pape"
+  ]
+ },
+ "vang_provence": {
+  "ten": "Biển và vang hồng Provence",
+  "tu_khoa": [
+   "provence",
+   "vang hồng",
+   "rosé"
+  ]
+ },
+ "vang_jura": {
+  "ten": "Thùng gỗ ủ vang Jura",
+  "tu_khoa": [
+   "jura",
+   "vin jaune",
+   "beaujolais",
+   "gamay"
+  ]
+ },
+ "vang_savoie": {
+  "ten": "Vườn nho miền núi Savoie",
+  "tu_khoa": [
+   "savoie",
+   "cahors",
+   "malbec",
+   "corse",
+   "languedoc-roussillon"
+  ]
+ },
+ "vang_hai_san": {
+  "ten": "Hàu và chanh",
+  "tu_khoa": [
+   "hải sản",
+   "hàu",
+   "chablis",
+   "kết hợp món"
+  ]
+ },
+ "vang_binh_luan": {
+  "ten": "Bong bóng hội thoại",
+  "tu_khoa": [
+   "bình luận",
+   "chia sẻ cảm nhận"
+  ]
+ },
+ "vang_an_toan": {
+  "ten": "Đã uống thì không lái xe",
+  "tu_khoa": [
+   "không lái xe",
+   "chừng mực"
+  ]
  }
 }
