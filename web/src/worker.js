@@ -667,6 +667,13 @@ export default {
         KHO_MEMO = null;
         return json({ ok: true });
       }
+      if (p === '/img/logo.png' && req.method === 'GET') {
+        const r = await rawFile(env, 'engine/assets/logo.png');
+        if (!r.ok) return err('Không tải được logo', r.status === 404 ? 404 : 502);
+        return new Response(r.body, { headers: {
+          'content-type': 'image/png', 'cache-control': 'private, max-age=300',
+        } });
+      }
       m = p.match(/^\/img\/kho\/([a-z0-9_]+)\.png$/);
       if (m) {
         const r = await rawFile(env, `engine/assets/kho/${m[1]}.png`);

@@ -171,7 +171,8 @@
     <div class="card">
       <h2><span>2</span>Dán kịch bản và kiểm tra</h2>
       <p class="muted">Mỗi Ô cách nhau 1 dòng trống. Dòng đầu là chữ viết lên bảng: <b>chữ to | chữ nhỏ</b>. Các dòng sau là lời đọc. Đánh số ý bằng "1. ", "2. ". Ô cuối thêm <b>@logo</b>.</p>
-      <p class="row"><button class="chip" onclick="useSample()">Mẫu Các vùng vang nước Pháp · 20 hình</button></p>
+      <div id="oldWineSample" class="warn hide">Bản 20 ô này chưa gắn bộ hình về vang. Chọn mẫu bên dưới để tải 20 hình minh họa và 1 ô logo riêng. Bạn sẽ được hỏi trước khi thay bản đang soạn.</div>
+      <p class="row"><button class="chip" onclick="useSample()">Mẫu Các vùng vang nước Pháp · 20 hình + 1 logo</button></p>
       <textarea id="script" spellcheck="false" oninput="preview()"></textarea>
       <div class="stat" id="stat"></div>
       <div id="warns"></div>
@@ -595,6 +596,9 @@ function preview() {
   localStorage.setItem('hdvt_script', txt);
   const d = parse(txt);
   const blocks = d.blocks.filter(b => b.say || b.big);
+  const oldWine = d.title === 'Các vùng vang nước Pháp' && blocks.length === 20 &&
+    blocks[19].cta && !blocks.some(b => b.img && b.img.startsWith('vang_'));
+  $('oldWineSample').classList.toggle('hide', !oldWine);
   const words = blocks.reduce((n, b) => n + b.say.split(/\s+/).filter(Boolean).length, 0);
   const sec = Math.round(words / 4.2 + blocks.length * 0.35 + 4);
   $('stat').innerHTML = blocks.length ? `<b>${blocks.length} Ô</b> · khoảng <b>${sec < 60 ? sec + ' giây' : Math.floor(sec / 60) + ' phút ' + (sec % 60) + ' giây'}</b>` +
@@ -628,7 +632,9 @@ function preview() {
     const img = b.cta ? null : pick(b, used, d.school); used.push(img);
     const thieu = img && !img.startsWith('truong/') && (b.img ? img !== b.img : pick.score < MISS_MIN);
     const src = img && img.startsWith('truong/') ? `/img/a/${img}` : `/img/kho/${img}.png`;
-    return `<div class="cell">${img ? `<img src="${src}" loading="lazy">` : '<img src="data:," alt="logo" style="background:#e8eeff">'}
+    const thumb = b.cta ? '<img src="/img/logo.png" alt="Logo kênh">' :
+      (img ? `<img src="${src}" loading="lazy">` : '<span>Chưa có hình</span>');
+    return `<div class="cell">${thumb}
       <div style="flex:1;min-width:0"><div class="n">Ô ${i + 1}${b.num ? ' · ý ' + b.num : ''}${b.cta ? ' · Ô kết (logo)' : ''}${img ? ' · hình: ' + img : ''}</div>
       <div class="big">${escH(b.big)}</div><div class="small">${escH(b.small)}</div><div class="say">🔊 ${escH(b.say)}</div>
       <button class="btn ghost" style="margin:8px 0 2px" onclick="moCanh(${i})">Sửa Ô này</button>
@@ -1116,7 +1122,8 @@ async function start() {
   $('hotText').value = localStorage.getItem('hdvt_hot') || '';
   $('phone').value = localStorage.getItem('hdvt_contact') || 'Hotline/Zalo: 097.9297.288';
   $('cta').checked = localStorage.getItem('hdvt_cta') !== '0';
-  preview();
+  if ($('script').value === SAMPLE) document.querySelector('#lens [data-len="120"]').click();
+  else preview();
   const j = localStorage.getItem('hdvt_job'); if (j) watch(j);
 }
 fetch('/api/kho').then(r => r.status === 401 ? show('login') : start()).catch(() => show('login'));
